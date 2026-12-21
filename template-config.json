@@ -1,0 +1,47 @@
+{
+  "buckets": {},
+  "services": {
+    "aa8bc4ef-f7c1-4dd8-b890-1fbb87a92f29": {
+      "name": "FileGator",
+      "icon": "https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/folders.svg",
+      "source": {
+        "repo": "https://github.com/two-workspaces/filegator",
+        "rootDirectory": null
+      },
+      "build": {
+        "dockerfilePath": "Dockerfile"
+      },
+      "deploy": {
+        "startCommand": null,
+        "healthcheckPath": "/",
+        "restartPolicyType": "ON_FAILURE",
+        "restartPolicyMaxRetries": 10
+      },
+      "volumeMounts": {
+        "cf7021d9-3e26-4ba4-a5dd-3e9c709a656b": {
+          "mountPath": "/data"
+        }
+      },
+      "networking": {
+        "serviceDomains": {
+          "<hasDomain>:8080": {
+            "port": 8080
+          }
+        },
+        "tcpProxies": {}
+      },
+      "variables": {
+        "ADMIN_PASSWORD": {
+          "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+          "description": "Generated first password for admin. Change it in the app after signing in. Only used on an empty volume.",
+          "isOptional": false
+        },
+        "PORT": {
+          "defaultValue": "8080",
+          "description": "FileGator HTTP port. Leave at 8080.",
+          "isOptional": false
+        }
+      }
+    }
+  }
+}

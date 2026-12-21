@@ -1,0 +1,7 @@
+{
+  "name": "FileGator",
+  "short_name": "FileGator File Manager",
+  "description": "Multi-user file manager with private uploads, shared folders and links",
+  "category": "Other",
+  "image": "https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.1/icons/outline/folders.svg"
+}
